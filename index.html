@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeal Dental & Implant Centre — Dr. Zeal Gandhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf8f4;
+  --warm-white: #fffef9;
+  --blush: #f5ede8;
+  --sage: #c8d8c0;
+  --sage-deep: #8aab7e;
+  --gold: #c9a86c;
+  --gold-light: #e8d5b0;
+  --charcoal: #3a3530;
+  --text-mid: #6b6057;
+  --text-light: #9e948b;
+  --border: rgba(201,168,108,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* ─── INTRO SCREEN ─────────────────────────────── */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: var(--warm-white);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#intro.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.intro-cross {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  margin-bottom: 24px;
+  animation: crossGrow 1s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+}
+
+.intro-cross::before,
+.intro-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.intro-cross::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
+.intro-cross::after  { width: 100%; height: 2px; top: 50%; transform: translateY(-50%); }
+
+@keyframes crossGrow {
+  from { opacity: 0; transform: scale(0.4) rotate(45deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.intro-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  color: var(--charcoal);
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.6s both;
+}
+
+.intro-sub {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 8px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s both;
+}
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold-light);
+  margin-top: 28px;
+  animation: lineExpand 1s cubic-bezier(0.16,1,0.3,1) 1s forwards;
+}
+
+@keyframes lineExpand {
+  to { width: 120px; }
+}
+
+.intro-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-top: 20px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.2s both;
+}
+
+.intro-progress {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.8s ease 1.4s both;
+}
+
+.intro-bar {
+  width: 200px;
+  height: 1px;
+  background: var(--gold-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-bar-fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--gold);
+  animation: barFill 2.2s cubic-bezier(0.4,0,0.2,1) 1.4s forwards;
+  width: 0;
+}
+
+@keyframes barFill {
+  to { width: 100%; }
+}
+
+.intro-loading-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MAIN SITE ─────────────────────────────────── */
+#main-site { opacity: 0; transition: opacity 0.8s ease 0.2s; }
+#main-site.visible { opacity: 1; }
+
+/* ─── NAV ─────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 22px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(250,248,244,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s ease, box-shadow 0.3s;
+}
+
+nav.scrolled {
+  padding: 14px 5%;
+  box-shadow: 0 2px 30px rgba(58,53,48,0.06);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-cross {
+  width: 20px; height: 20px;
+  position: relative; flex-shrink: 0;
+}
+.nav-logo-cross::before,
+.nav-logo-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--gold);
+}
+.nav-logo-cross::before { width: 1.5px; height: 100%; left: 50%; transform: translateX(-50%); }
+.nav-logo-cross::after  { width: 100%; height: 1.5px; top: 50%; transform: translateY(-50%); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: white !important;
+  padding: 10px 22px;
+  border-radius: 2px;
+  letter-spacing: 0.12em !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--charcoal) !important; color: white !important; }
+
+/* ─── HERO ───────────────────────────────────── */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  animation: fadeUp 1s ease 0.3s both;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 24px;
+  animation: fadeUp 1s ease 0.5s both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-body {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  max-width: 450px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  animation: fadeUp 1s ease 0.7s both;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: fadeUp 1s ease 0.9s both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--charcoal);
+  padding: 14px 32px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+
+.btn-outline:hover { color: var(--gold); }
+.btn-outline span { font-size: 1.1em; }
+
+.hero-stats {
+  position: absolute;
+  bottom: 8%;
+  right: 7%;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  z-index: 3;
+  animation: fadeUp 1s ease 1.1s both;
+  background: rgba(58, 53, 48, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 24px 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+}
+
+.hero-stat-item { text-align: center; }
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-top: 4px;
+}
+
+.hero-right {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: imgReveal 1.4s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+
+@keyframes imgReveal {
+  from { transform: scale(1.08); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(20, 18, 16, 0.85) 0%, rgba(20, 18, 16, 0.3) 100%);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  animation: fadeUp 1s ease 1.4s both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.7); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+.scroll-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── MARQUEE STRIP ──────────────────────────── */
+.marquee-strip {
+  background: var(--charcoal);
+  padding: 14px 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── SECTION BASE ───────────────────────────── */
+section { padding: 100px 5%; }
+
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+
+/* ─── SERVICES ───────────────────────────────── */
+#services {
+  background: var(--warm-white);
+}
+
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 70px;
+}
+
+.services-desc {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text-mid);
+  font-weight: 300;
+  padding-top: 20px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--cream);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.service-card:hover { background: var(--blush); }
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 36px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.service-card:hover::after { width: calc(100% - 72px); }
+
+.service-icon {
+  width: 44px; height: 44px;
+  margin-bottom: 24px;
+  color: var(--gold);
+}
+
+.service-num {
+  position: absolute;
+  top: 28px; right: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(201,168,108,0.12);
+  line-height: 1;
+}
+
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.service-desc {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+  font-weight: 300;
+}
+
+/* ─── ABOUT ──────────────────────────────────── */
+#about {
+  background: var(--blush);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-img-wrap {
+  position: relative;
+}
+
+.about-img-main {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-img-accent {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 45%;
+  height: 220px;
+  object-fit: cover;
+  border: 6px solid var(--warm-white);
+  box-shadow: 0 20px 60px rgba(58,53,48,0.12);
+}
+
+.about-badge {
+  position: absolute;
+  top: 30px;
+  left: -20px;
+  background: var(--gold);
+  color: white;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.about-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  display: block;
+  line-height: 1;
+}
+
+.about-badge-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.about-content { padding-right: 20px; }
+
+.about-body {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text-mid);
+  font-weight: 300;
+  margin: 24px 0 32px;
+}
+
+.about-qualifications {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.qual-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
+
+.qual-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ─── GALLERY ────────────────────────────────── */
+#gallery { background: var(--cream); }
+
+.gallery-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 280px 280px;
+  gap: 4px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-item:first-child {
+  grid-row: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(58,53,48,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  background: rgba(58,53,48,0.3);
+}
+
+.gallery-icon {
+  opacity: 0;
+  color: white;
+  font-size: 1.4rem;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-icon { opacity: 1; }
+
+/* ─── TESTIMONIALS ───────────────────────────── */
+#testimonials { background: var(--warm-white); }
+
+.testimonials-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.testimonials-left {
+  position: sticky;
+  top: 120px;
+}
+
+.testimonials-big-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  line-height: 0.7;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.testimonials-note {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-top: 20px;
+}
+
+.testimonials-rating {
+  display: flex;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.star { color: var(--gold); font-size: 0.85rem; }
+
+.testimonials-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testi-card {
+  background: var(--cream);
+  padding: 36px 40px;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+
+.testi-card:hover {
+  border-color: var(--gold);
+  background: var(--blush);
+}
+
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--charcoal);
+  margin-bottom: 20px;
+}
+
+.testi-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testi-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testi-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: 0.04em;
+}
+
+.testi-tag {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* ─── APPOINTMENT ────────────────────────────── */
+#appointment {
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+#appointment::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,108,0.08) 0%, transparent 70%);
+}
+
+.apt-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.apt-left .section-label { color: var(--gold-light); }
+.apt-left .section-label::before { background: var(--gold-light); }
+
+.apt-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.apt-body {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.contact-icon {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,108,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.apt-form {
+  background: var(--warm-white);
+  padding: 48px 40px;
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--charcoal);
+  margin-bottom: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--gold);
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--gold);
+  color: white;
+  border: none;
+  padding: 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-top: 6px;
+}
+
+.btn-submit:hover { background: var(--charcoal); }
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer {
+  background: #2e2a27;
+  padding: 60px 5% 30px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 30px;
+}
+
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand-desc {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+  max-width: 260px;
+}
+
+.footer-col-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: white; }
+
+.footer-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-hour-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ─── APPOINTMENT FLOAT ─────────────────────────── */
+.apt-float {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--gold);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(201,168,108,0.4);
+  z-index: 500;
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  animation: waPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 4s both;
+}
+
+@keyframes waPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.apt-float:hover {
+  transform: scale(1.03) translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201,168,108,0.6);
+  background: var(--charcoal);
+  color: white;
+}
+
+/* ─── SCROLL ANIMATIONS ──────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-left { padding: 120px 6% 60px; max-width: 100%; }
+  .hero-stats { display: none; }
+  #about { grid-template-columns: 1fr; }
+  .about-img-accent { display: none; }
+  .services-header { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .apt-inner { grid-template-columns: 1fr; }
+  .testimonials-inner { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:first-child { grid-row: auto; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-cross"></div>
+  <div class="intro-name">Zeal Dental & Implant Centre</div>
+  <div class="intro-sub">Dr. Zeal Gandhi</div>
+  <div class="intro-line"></div>
+  <div class="intro-tagline">Where every smile tells a story of care.</div>
+  <div class="intro-progress">
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+    <div class="intro-loading-text">Preparing your experience…</div>
+  </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="main-site">
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-text">
+      Zeal Dental & Implant Centre
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#appointment" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">Bharuch's Trusted Smile Experts</div>
+    <h1 class="hero-title">
+      Your smile<br>
+      deserves the<br>
+      <em>finest care.</em>
+    </h1>
+    <p class="hero-body">
+      At Zeal Dental & Implant Centre, we combine advanced dentistry with a gentle touch — because your comfort is our priority, and your smile is our masterpiece.
+    </p>
+    <div class="hero-actions">
+      <a href="#appointment" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">Our Services <span>→</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=80"
+      alt="Luxury Dental Clinic"
+      class="hero-img"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">5k+</div>
+        <div class="hero-stat-label">Smiles Transformed</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Patient Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <div class="scroll-label">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> General Dentistry</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Cosmetic Veneers</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Invisalign &amp; Braces</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Dental Implants</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Teeth Whitening</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Root Canal Therapy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Smile Makeover</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> General Dentistry</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Cosmetic Veneers</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Invisalign &amp; Braces</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Dental Implants</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Teeth Whitening</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Root Canal Therapy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Smile Makeover</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Comprehensive<br>Dental Services</h2>
+    </div>
+    <p class="services-desc">
+      From routine check-ups to full smile makeovers, our clinic offers a complete spectrum of dental treatments using state-of-the-art technology — tailored to every patient's unique needs.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">01</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.5C12 6.5 9 3 6 3C3.79 3 2 5 2 7c0 5 10 12 10 12S22 12 22 7c0-2-1.79-4-4-4-3 0-6 3.5-6 3.5z"/></svg>
+      <div class="service-title">Smile Makeover</div>
+      <p class="service-desc">A comprehensive transformation combining whitening, veneers, and alignment correction for a radiant, confident smile.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">02</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+      <div class="service-title">Dental Implants</div>
+      <p class="service-desc">Permanent, natural-looking tooth replacements using titanium implants — the gold standard in modern restorative dentistry.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">03</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <div class="service-title">Teeth Whitening</div>
+      <p class="service-desc">Professional-grade whitening treatments that safely brighten your smile by several shades in a single visit.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">04</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <div class="service-title">Orthodontics</div>
+      <p class="service-desc">Clear aligners and traditional braces to straighten teeth discreetly and effectively for all age groups.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">05</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <div class="service-title">Root Canal</div>
+      <p class="service-desc">Pain-free root canal therapy using rotary instruments — saving your natural teeth comfortably and efficiently.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">06</span>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <div class="service-title">Preventive Care</div>
+      <p class="service-desc">Regular scaling, polishing, and check-ups to maintain optimal oral health and prevent future dental issues.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img
+      src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=700&q=80"
+      alt="Dr. Zeal Gandhi"
+      class="about-img-main"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&q=80"
+      alt="Dental equipment"
+      class="about-img-accent"
+    />
+    <div class="about-badge">
+      <span class="about-badge-num">12</span>
+      <span class="about-badge-label">Years of<br>Excellence</span>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label reveal">Meet Your Doctor</div>
+    <h2 class="section-title reveal">Dr. Zeal Gandhi<br><em style="font-style:italic;color:var(--text-mid);font-size:0.75em;font-family:'DM Sans'">BDS, MDS — Prosthodontics</em></h2>
+    <p class="about-body reveal">
+      With over 12 years of dedicated practice, Dr. Zeal Gandhi has built a reputation for combining clinical excellence with genuine patient care. His philosophy is simple — every patient deserves a pain-free, comfortable experience and a smile they're proud to share.
+      <br><br>
+      Trained at a leading dental institution and continuously upskilled in the latest aesthetic and restorative techniques, Dr. Zeal Gandhi brings global standards of dentistry to Bharuch.
+    </p>
+    <div class="about-qualifications reveal">
+      <div class="qual-item"><div class="qual-dot"></div> BDS from Government Dental College, Ahmedabad</div>
+      <div class="qual-item"><div class="qual-dot"></div> MDS in Prosthodontics &amp; Crown Bridge</div>
+      <div class="qual-item"><div class="qual-dot"></div> Certified in Cosmetic Dentistry &amp; Implantology</div>
+      <div class="qual-item"><div class="qual-dot"></div> Member, Indian Dental Association (IDA)</div>
+    </div>
+    <a href="#appointment" class="btn-primary reveal">Schedule a Consultation</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-label">Our Clinic</div>
+      <h2 class="section-title">A Space Designed<br>for Your Comfort</h2>
+    </div>
+    <a href="#appointment" class="btn-outline reveal">Book a Visit <span>→</span></a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Clinic interior" />
+      <div class="gallery-item-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&q=80" alt="Dental chair" />
+      <div class="gallery-item-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&q=80" alt="Dentist at work" />
+      <div class="gallery-item-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Equipment" />
+      <div class="gallery-item-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=500&q=80" alt="Smile result" />
+      <div class="gallery-item-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-left reveal">
+      <div class="section-label">Patient Reviews</div>
+      <h2 class="section-title">Stories of<br>Happy Smiles</h2>
+      <div class="testimonials-big-quote">"</div>
+      <div class="testimonials-rating">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonials-note">Rated 4.9 / 5.0 based on 200+ patient reviews on Google</p>
+    </div>
+    <div class="testimonials-right">
+      <div class="testi-card reveal">
+        <div class="testi-text">"I was terrified of the dentist my whole life. Dr. Zeal Gandhi changed that completely — the most gentle and reassuring experience I've ever had. My implants look and feel completely natural."</div>
+        <div class="testi-meta">
+          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5c4?w=80&q=80" alt="" class="testi-avatar" />
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-tag">Dental Implants Patient</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-text">"Got my smile makeover done here — veneers and whitening. The results exceeded every expectation. People keep complimenting my smile now. Truly life-changing!"</div>
+        <div class="testi-meta">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="" class="testi-avatar" />
+          <div>
+            <div class="testi-name">Rahul Mehta</div>
+            <div class="testi-tag">Smile Makeover Patient</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-text">"Brought my 8-year-old for braces consultation and the entire team was so warm and patient with her. Now she actually looks forward to dental visits! Highly recommend Dr. Zeal Gandhi."</div>
+        <div class="testi-meta">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="" class="testi-avatar" />
+          <div>
+            <div class="testi-name">Anita Patel</div>
+            <div class="testi-tag">Pediatric Orthodontics</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-text">"The root canal I was dreading turned out to be completely painless. Dr. Zeal Gandhi explained every step and made sure I was comfortable throughout. Exceptional care!"</div>
+        <div class="testi-meta">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="" class="testi-avatar" />
+          <div>
+            <div class="testi-name">Vikram Joshi</div>
+            <div class="testi-tag">Root Canal Patient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div class="apt-inner">
+    <div class="apt-left">
+      <div class="section-label reveal">Get In Touch</div>
+      <h2 class="apt-title reveal">Ready for a<br>Beautiful Smile?</h2>
+      <p class="apt-body reveal">Book your consultation today. We offer flexible timings and a warm, welcoming environment for every patient — young or old.</p>
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span>123, Dental Square, Station Road,<br>Bharuch, Gujarat — 392001</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <span>Mon – Sat: 10:00 AM – 8:00 PM<br>Sun: 10:00 AM – 2:00 PM</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <span>zealdentalimplantcentre@gmail.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="apt-form reveal">
+      <div class="form-title">Book an Appointment</div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="John" />
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Service Required</label>
+        <select>
+          <option>Select a service…</option>
+          <option>General Check-up &amp; Cleaning</option>
+          <option>Smile Makeover Consultation</option>
+          <option>Dental Implants</option>
+          <option>Teeth Whitening</option>
+          <option>Orthodontics / Braces</option>
+          <option>Root Canal Treatment</option>
+          <option>Cosmetic Veneers</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Preferred Date</label>
+          <input type="date" />
+        </div>
+        <div class="form-field">
+          <label>Preferred Time</label>
+          <select>
+            <option>10:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 2:00 PM</option>
+            <option>2:00 PM – 5:00 PM</option>
+            <option>5:00 PM – 8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Message (Optional)</label>
+        <textarea rows="3" placeholder="Tell us about your concern…"></textarea>
+      </div>
+      <button class="btn-submit">Confirm Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">
+        <span style="width:18px;height:18px;position:relative;display:inline-block;">
+          <span style="position:absolute;width:1.5px;height:100%;left:50%;transform:translateX(-50%);background:var(--gold);border-radius:1px;"></span>
+          <span style="position:absolute;width:100%;height:1.5px;top:50%;transform:translateY(-50%);background:var(--gold);border-radius:1px;"></span>
+        </span>
+        Zeal Dental & Implant Centre
+      </div>
+      <p class="footer-brand-desc">Bringing world-class dental care to Bharuch with a personal touch — because every smile matters to us.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Dr. Zeal Gandhi</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Treatments</div>
+      <ul class="footer-links">
+        <li><a href="#">Smile Makeover</a></li>
+        <li><a href="#">Dental Implants</a></li>
+        <li><a href="#">Teeth Whitening</a></li>
+        <li><a href="#">Orthodontics</a></li>
+        <li><a href="#">Root Canal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Clinic Hours</div>
+      <div class="footer-hours">
+        <div class="footer-hour-row"><span>Mon – Fri</span><span>10am – 8pm</span></div>
+        <div class="footer-hour-row"><span>Saturday</span><span>10am – 7pm</span></div>
+        <div class="footer-hour-row"><span>Sunday</span><span>10am – 2pm</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Zeal Dental & Implant Centre. All rights reserved.</span>
+    <span>Bharuch, Gujarat, India</span>
+  </div>
+</footer>
+
+</div><!-- end #main-site -->
+
+<!-- APPOINTMENT FLOAT -->
+<a href="#appointment" class="apt-float" title="Book an Appointment">
+  Book Now
+</a>
+
+<script>
+// ─── INTRO LOGIC ──────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const intro = document.getElementById('intro');
+    const main  = document.getElementById('main-site');
+    intro.classList.add('fade-out');
+    main.classList.add('visible');
+    setTimeout(() => { intro.style.display = 'none'; }, 900);
+  }, 3800);
+});
+
+// ─── NAVBAR SCROLL ────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── REVEAL ON SCROLL ─────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => observer.observe(el));
+
+// ─── FORM SUBMISSION ──────────────────────────
+document.querySelector('.btn-submit').addEventListener('click', () => {
+  alert('✅ Appointment request sent! Zeal Dental & Implant Centre\'s team will confirm your booking shortly.');
+});
+</script>
+</body>
+</html>
